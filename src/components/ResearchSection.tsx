@@ -1,61 +1,51 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { FileText } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const papers = [
-    {
-        title: "Fully Open Source Moxin-7B Technical Report",
-        id: "2412.06845",
-        date: "Dec 2024",
-        link: "#",
-    },
+  {
+    id: "2608.13681",
+    title: "Fine-Tuning Qwen3-27B for C-to-Rust Code Translation: A Three-Stage Curriculum of Pretraining, Debugging-Aware SFT, and Task-Specific SFT",
+    submitted: "2026-08-13",
+    aibaoAuthor: "Haochen Zeng",
+  },
+  {
+    id: "2512.22208",
+    title: "Open-Source Multimodal Moxin Models with Moxin-VLM and Moxin-VLA",
+    submitted: "2025-12-22",
+    aibaoAuthor: "Yanzhi Wang",
+  },
+  {
+    id: "2412.06845",
+    title: "7B Fully Open Source Moxin-LLM/VLM – From Pretraining to GRPO-based Reinforcement Learning Enhancement",
+    submitted: "2024-12-08",
+    aibaoAuthor: "Yanzhi Wang",
+  },
 ];
 
-export function ResearchSection() {
-    return (
-        <section id="research" className="container mx-auto px-4 py-20">
-            <motion.h2
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="mb-12 text-3xl font-bold text-mint-white md:text-5xl"
-            >
-                Open Science Contributions
-            </motion.h2>
+const displayDate = new Intl.DateTimeFormat("en", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
 
-            <div className="space-y-4">
-                {papers.map((paper, index) => (
-                    <motion.div
-                        key={paper.id}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
-                        className="group flex items-center justify-between rounded-xl border border-white/5 bg-white/5 p-6 transition-colors hover:border-neon-orange/30 hover:bg-white/10"
-                    >
-                        <div className="flex items-center gap-4">
-                            <div className="rounded-lg bg-void-green p-3 text-neon-orange">
-                                <FileText className="h-6 w-6" />
-                            </div>
-                            <div>
-                                <h3 className="text-lg font-bold text-mint-white group-hover:text-neon-orange transition-colors">
-                                    {paper.title}
-                                </h3>
-                                <p className="text-sm text-moss-grey">arXiv:{paper.id} • {paper.date}</p>
-                            </div>
-                        </div>
-                        <a
-                            href={`https://arxiv.org/abs/${paper.id}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-full bg-white/5 px-4 py-2 text-sm font-bold text-moss-grey transition-colors hover:bg-neon-orange hover:text-void-green"
-                        >
-                            arXiv
-                        </a>
-                    </motion.div>
-                ))}
-            </div>
-        </section>
-    );
+export function ResearchSection() {
+  return (
+    <section id="research" className="wrap research" aria-labelledby="research-title">
+      <h2 id="research-title">Research papers</h2>
+      <ul className="paper-list">
+        {papers.map(paper => (
+          <li key={paper.id}>
+            <a className="paper" href={`https://arxiv.org/abs/${paper.id}`} target="_blank" rel="noopener noreferrer">
+              <div>
+                <p className="paper-id">
+                  <time dateTime={paper.submitted}>{displayDate.format(new Date(paper.submitted))}</time>
+                  <span>arXiv:{paper.id}</span>
+                </p>
+                <h3>{paper.title}</h3>
+                <p className="paper-credit">AIBao co-author · {paper.aibaoAuthor}</p>
+              </div>
+              <ArrowUpRight size={19} className="card-arrow" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }

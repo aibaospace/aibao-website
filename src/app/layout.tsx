@@ -1,38 +1,38 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { ArrowUpRight } from "lucide-react";
 import { NavBar } from "@/components/NavBar";
+import { Brand } from "@/components/Brand";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const fraunces = localFont({
+  src: [
+    { path: "./fonts/fraunces-medium.woff2", style: "normal", weight: "500" },
+  ],
+  display: "swap",
+  variable: "--font-fraunces",
 });
 
 export const metadata: Metadata = {
-  title: "AIBAO | Accelerating Local Intelligence",
-  description: "AIBao LLC: Democratizing Large Language Models through high-fidelity quantization and open-source innovation.",
-  icons: {
-    icon: "/aibao_logo_black_icon.png",
-  },
+  title: "AIBao | Accelerating Local Intelligence",
+  description: "AIBao contributes open-source models and high-fidelity quantization for local AI.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" className={fraunces.variable}>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <NavBar />
         {children}
+        <footer className="footer">
+          <div className="wrap footer-inner">
+            <Brand />
+            <p>© {new Date().getFullYear()} AIBao LLC</p>
+            <a href="https://huggingface.co/moxin-org" target="_blank" rel="noopener noreferrer">Hugging Face <ArrowUpRight size={14} /></a>
+            <a href="https://github.com/moxin-org" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} /></a>
+          </div>
+        </footer>
       </body>
     </html>
   );
